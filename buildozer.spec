@@ -158,45 +158,4 @@ android.accept_sdk_license = True
 #p4a.bootstrap = sdl2
 
 # (str) Android logcat filters to use
-#android.logcat_filters = *:S python:D
-
-# (bool) Copy library instead of making a libpymodules.so
-#android.copy_libs = 1
-
-# (list) The Android archs to build for, choices: armeabi-v7a, arm64-v8a, x86, x86_64
-# (this is the same as android.archs above)
-
-# (str) The format used to package the application for release mode (aab or apk or aar)
-android.release_artifact = apk
-
-# (str) The format used to package the application for debug mode (apk or aar)
-android.debug_artifact = apk
-
-#
-# iOS specific
-#
-
-# (str) Path to a custom kivy-ios folder
-#ios.kivy_ios_dir = ../kivy-ios
-# importantly, see packaging guide
-#ios.codesign.allowed = false
-
-# (str) Name of the certificate to use for signing the debug version
-#ios.codesign.debug = "iPhone Developer: <Name> (<ID>)"
-
-# (str) Name of the certificate to use for signing the release version
-#ios.codesign.release = "iPhone Distribution: <Name> (<ID>)"
-
-[buildozer]
-
-# (int) Log level (0 = error only, 1 = info, 2 = debug (with command output))
-log_level = 2
-
-# (int) Display warning if buildozer is run as root (0 = no, 1 = yes)
-warn_on_root = 1
-
-# (str) Path to build artifact storage, absolute or relative to spec file
-#buildozer.dir = .buildozer
-
-# (str) Path to build output (i.e. apk, aab) storage
-#bin_dir = ./bin
+#android.logcat_filters =
