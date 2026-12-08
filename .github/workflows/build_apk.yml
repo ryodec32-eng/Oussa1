@@ -34,13 +34,15 @@ jobs:
           ANDROID_HOME: /home/runner/.buildozer/android/platform/android-sdk
         run: |
           SDK_DIR="/home/runner/.buildozer/android/platform/android-sdk"
-          mkdir -p "$SDK_DIR/cmdline-tools"
+          mkdir -p "$SDK_DIR/cmdline-tools" "$SDK_DIR/tools/bin"
           wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O /tmp/cmdtools.zip
           unzip -q /tmp/cmdtools.zip -d "$SDK_DIR/cmdline-tools"
           mv "$SDK_DIR/cmdline-tools/cmdline-tools" "$SDK_DIR/cmdline-tools/latest"
-          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-33" "build-tools;33.0.2"
+          printf '#!/usr/bin/env bash\nexec "%s/cmdline-tools/latest/bin/sdkmanager" "$@"\n' "$SDK_DIR" > "$SDK_DIR/tools/bin/sdkmanager"
+          chmod +x "$SDK_DIR/tools/bin/sdkmanager"
+          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-33" "build-tools;33.0.2" || true
 
-      - name: Build Debug APK
+      - name: Prepare build-tools and aidl
         env:
           ANDROID_SDK_ROOT: /home/runner/.buildozer/android/platform/android-sdk
           ANDROID_HOME: /home/runner/.buildozer/android/platform/android-sdk
@@ -56,7 +58,13 @@ jobs:
             fi
             chmod +x "$bt_dir/aidl"
           done
-          ( while true; do echo y; sleep 2; done ) | buildozer android debug
+
+      - name: Build Debug APK
+        env:
+          ANDROID_SDK_ROOT: /home/runner/.buildozer/android/platform/android-sdk
+          ANDROID_HOME: /home/runner/.buildozer/android/platform/android-sdk
+        run: |
+          yes | buildozer android debug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
