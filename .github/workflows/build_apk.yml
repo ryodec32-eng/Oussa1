@@ -48,16 +48,17 @@ jobs:
           ANDROID_HOME: /home/runner/.buildozer/android/platform/android-sdk
         run: |
           SDK_DIR="/home/runner/.buildozer/android/platform/android-sdk"
-          mkdir -p "$SDK_DIR/build-tools/34.0.0" "$SDK_DIR/build-tools/33.0.2" "$SDK_DIR/build-tools/38.0.0rc1"
-          REAL_AIDL=$(find /usr -name "aidl*" -type f -executable 2>/dev/null | head -n 1)
-          for bt_dir in "$SDK_DIR/build-tools/34.0.0" "$SDK_DIR/build-tools/33.0.2" "$SDK_DIR/build-tools/38.0.0rc1"; do
+          mkdir -p "$SDK_DIR/build-tools" "$SDK_DIR/build-tools/34.0.0" "$SDK_DIR/build-tools/33.0.2" "$SDK_DIR/build-tools/38.0.0rc1"
+          REAL_AIDL=$(find / -name "aidl" -type f -executable 2>/dev/null | head -n 1)
+          for bt_dir in "$SDK_DIR/build-tools" "$SDK_DIR/build-tools/34.0.0" "$SDK_DIR/build-tools/33.0.2" "$SDK_DIR/build-tools/38.0.0rc1"; do
             if [ -n "$REAL_AIDL" ]; then
-              cp "$REAL_AIDL" "$bt_dir/aidl"
+              cp -f "$REAL_AIDL" "$bt_dir/aidl"
             else
               printf '#!/bin/sh\nexit 0\n' > "$bt_dir/aidl"
             fi
             chmod +x "$bt_dir/aidl"
           done
+          ls -la "$SDK_DIR/build-tools"/*
 
       - name: Build Debug APK
         env:
