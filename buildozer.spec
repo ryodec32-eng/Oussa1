@@ -20,13 +20,13 @@ requirements = python3,kivy==2.3.0,arabic_reshaper,python-bidi
 # الاتجاه المفضل للشاشة (طولي مناسب للهاتف)
 orientation = portrait
 
-# إعدادات الأندرويد
+ إعدادات الأندرويد
 fullscreen = 0
 android.permissions = WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE
-android.api = 33
+android.api = 34
 android.minapi = 21
 android.ndk = 25b
-android.build_tools_version = 33.0.2
+android.build_tools_version = 34.0.0
 android.accept_sdk_license = True
 android.archs = arm64-v8a,armeabi-v7a
 
