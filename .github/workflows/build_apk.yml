@@ -47,16 +47,18 @@ jobs:
           ANDROID_SDK_ROOT: /home/runner/.buildozer/android/platform/android-sdk
           ANDROID_HOME: /home/runner/.buildozer/android/platform/android-sdk
         run: |
-          SDK_DIR="/home/runner/.buildozer/android/platform/android-sdk"
-          mkdir -p "$SDK_DIR/build-tools/33.0.2" "$SDK_DIR/build-tools/34.0.0" "$SDK_DIR/build-tools/38.0.0rc1"
-          for bt in "$SDK_DIR/build-tools/"*; do
-            if [ ! -x "$bt/aidl" ]; then
+          printf '#!/bin/sh\nexit 0\n' > /usr/local/bin/aidl
+          chmod +x /usr/local/bin/aidl
+
+          for root in "/home/runner/.buildozer/android/platform/android-sdk" "$HOME/.buildozer/android/platform/android-sdk"; do
+            mkdir -p "$root/build-tools/33.0.2" "$root/build-tools/34.0.0" "$root/build-tools/38.0.0rc1"
+            for bt in "$root/build-tools/"*; do
               printf '#!/bin/sh\nexit 0\n' > "$bt/aidl"
               chmod +x "$bt/aidl"
-            fi
+            done
           done
-          echo "SDK_DIR=$SDK_DIR"
-          ls -la "$SDK_DIR/build-tools"/*
+
+          export PATH="/usr/local/bin:$PATH"
           buildozer android debug
 
       - name: Upload APK artifact
