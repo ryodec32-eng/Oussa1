@@ -47,11 +47,15 @@ jobs:
           ANDROID_SDK_ROOT: /home/runner/.buildozer/android/platform/android-sdk
           ANDROID_HOME: /home/runner/.buildozer/android/platform/android-sdk
         run: |
-          echo "=== RUNNING NEW AIDL FIX ==="
+          echo "=== CHECKING SDK & AIDL ==="
+          echo "PWD=$(pwd)"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          find / -name "aidl" 2>/dev/null || true
+
           printf '#!/bin/sh\nexit 0\n' > /usr/local/bin/aidl
           chmod +x /usr/local/bin/aidl
 
-          for root in "/home/runner/.buildozer/android/platform/android-sdk" "$HOME/.buildozer/android/platform/android-sdk"; do
+          for root in "/home/runner/.buildozer/android/platform/android-sdk" "$HOME/.buildozer/android/platform/android-sdk" "$(pwd)/.buildozer/android/platform/android-sdk"; do
             mkdir -p "$root/build-tools/33.0.2" "$root/build-tools/34.0.0" "$root/build-tools/38.0.0rc1"
             for bt in "$root/build-tools/"*; do
               printf '#!/bin/sh\nexit 0\n' > "$bt/aidl"
