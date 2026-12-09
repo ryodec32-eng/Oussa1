@@ -47,6 +47,7 @@ jobs:
           ANDROID_SDK_ROOT: /home/runner/.buildozer/android/platform/android-sdk
           ANDROID_HOME: /home/runner/.buildozer/android/platform/android-sdk
         run: |
+          echo "=== RUNNING NEW AIDL FIX ==="
           printf '#!/bin/sh\nexit 0\n' > /usr/local/bin/aidl
           chmod +x /usr/local/bin/aidl
 
