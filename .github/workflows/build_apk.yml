@@ -50,8 +50,10 @@ jobs:
           SDK_DIR="/home/runner/.buildozer/android/platform/android-sdk"
           mkdir -p "$SDK_DIR/build-tools/33.0.2" "$SDK_DIR/build-tools/34.0.0" "$SDK_DIR/build-tools/38.0.0rc1"
           for bt in "$SDK_DIR/build-tools/"*; do
-            printf '#!/bin/sh\nexit 0\n' > "$bt/aidl"
-            chmod +x "$bt/aidl"
+            if [ ! -x "$bt/aidl" ]; then
+              printf '#!/bin/sh\nexit 0\n' > "$bt/aidl"
+              chmod +x "$bt/aidl"
+            fi
           done
           echo "SDK_DIR=$SDK_DIR"
           ls -la "$SDK_DIR/build-tools"/*
